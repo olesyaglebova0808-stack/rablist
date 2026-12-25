@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Учебные материалы — ПРК, Диалоги, Компьютер</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    background:#f0f4f8; color:#1e2a3a; padding:2rem 1rem; line-height:1.5;
+  }
+  .wrapper { max-width:1150px; margin:0 auto; }
+  h1 {
+    font-size:2rem; font-weight:700; margin-bottom:1.5rem; color:#0b3d5f;
+    border-left:6px solid #2b7a4b; padding-left:1.2rem;
+  }
+  .tabs {
+    display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.5rem;
+    border-bottom:2px solid #cbd5e1; padding-bottom:0.5rem;
+  }
+  .tab-btn {
+    background:transparent; border:none; padding:0.7rem 1.3rem; font-size:1rem;
+    font-weight:600; border-radius:8px 8px 0 0; cursor:pointer; color:#475569;
+    transition:0.2s;
+  }
+  .tab-btn:hover { background:#e2e8f0; color:#0f172a; }
+  .tab-btn.active { background:#fff; color:#2b7a4b; box-shadow:0 -2px 0 #2b7a4b; }
+  .card {
+    background:#fff; border-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,0.05);
+    padding:1.8rem 2rem; margin-bottom:1.5rem; border:1px solid #e2e8f0;
+  }
+  .card h2 {
+    font-size:1.5rem; font-weight:700; margin-bottom:1rem; color:#0b3d5f;
+    border-bottom:2px dashed #a3c9b5; padding-bottom:0.5rem;
+  }
+  .card h3 { font-size:1.2rem; font-weight:600; margin:1.5rem 0 0.7rem; color:#1e4a6b; }
+  .badge {
+    display:inline-block; background:#e6f2ec; color:#1f5e3a; font-size:0.8rem;
+    font-weight:600; padding:0.2rem 0.8rem; border-radius:999px; margin-right:0.5rem;
+  }
+  .meta {
+    font-size:0.9rem; color:#64748b; margin-bottom:1rem; display:flex;
+    flex-wrap:wrap; gap:1rem;
+  }
+  .task-block {
+    background:#f8fafc; border-left:4px solid #2b7a4b; padding:1rem 1.2rem;
+    margin:1rem 0; border-radius:0 8px 8px 0;
+  }
+  .task-block strong { color:#1e3a5f; }
+  .answer-table {
+    width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.95rem;
+  }
+  .answer-table th, .answer-table td {
+    border:1px solid #cbd5e1; padding:0.7rem 0.9rem; vertical-align:top; text-align:left;
+  }
+  .answer-table th { background:#e6f2ec; font-weight:600; color:#0f3d2e; }
+  .answer-table tr:nth-child(even) { background:#f9fbfd; }
+  details {
+    margin:1.2rem 0 0.5rem; border:1px solid #d1dbe8; border-radius:10px;
+    padding:0.3rem 1rem 0.8rem; background:#fff;
+  }
+  details summary {
+    cursor:pointer; font-weight:600; color:#0b3d5f; padding:0.6rem 0;
+    outline:none; list-style:none; display:flex; align-items:center; gap:0.5rem;
+  }
+  details summary::-webkit-details-marker { display:none; }
+  details summary::before {
+    content:"▶"; font-size:0.8rem; color:#2b7a4b; transition:transform 0.2s;
+    display:inline-block;
+  }
+  details[open] summary::before { transform:rotate(90deg); }
+  details .details-content { padding-top:0.5rem; border-top:1px dashed #cbd5e1; }
+  .list-check { list-style:none; padding-left:0; }
+  .list-check li { padding:0.3rem 0 0.3rem 1.8rem; position:relative; }
+  .list-check li::before {
+    content:"✓"; color:#2b7a4b; font-weight:700; position:absolute; left:0;
+  }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+  @media (max-width:700px) {
+    .grid-2 { grid-template-columns:1fr; }
+    .card { padding:1.2rem; }
+    h1 { font-size:1.6rem; }
+  }
+  .hidden { display:none; }
+  .example-dialog {
+    background:#f0f7f3; padding:0.8rem 1.2rem; border-radius:8px; font-style:italic;
+  }
+  .legend { display:flex; gap:1.5rem; flex-wrap:wrap; margin:0.8rem 0; }
+  .legend-item { display:flex; align-items:center; gap:0.4rem; }
+  .dot-green { width:14px; height:14px; background:#2b7a4b; border-radius:50%; }
+  .dot-red { width:14px; height:14px; background:#c0392b; border-radius:50%; }
+  .mono { font-family:'Consolas', 'Courier New', monospace; background:#f1f5f9; padding:0.15rem 0.4rem; border-radius:4px; }
+  .stars { color:#e6a700; letter-spacing:2px; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <h1>📚 Учебные материалы — 3 рабочих листа с критериями</h1>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-prk">🌿 ПРК: Растения Урала (3 класс)</button>
+    <button class="tab-btn" data-tab="tab-dialogi">💬 Составляем диалоги (2 класс)</button>
+    <button class="tab-btn" data-tab="tab-comp">💻 Устройство компьютера</button>
+  </div>
+
+  <!-- ================= ВКЛАДКА 1: ПРК ================= -->
+  <div id="tab-prk" class="tab-content">
+    <div class="card">
+      <div class="meta">
+        <span class="badge">3 класс</span>
+        <span class="badge">«Край родной»</span>
+        <span>Тема: «Природа родного края: растения»</span>
+      </div>
+      <h2>🌱 Рабочий лист «Природа родного края: растения»</h2>
+
+      <div class="task-block">
+        <strong>1. Отгадай загадку и узнай, о чём пойдёт речь на уроке.</strong>
+        <p>Всё вокруг она создала: Лес, поля, моря, цветы. И зверей она приютила, И деревья, и кусты. Кто это?</p>
+      </div>
+
+      <h3>📖 Справочный материал</h3>
+      <ul class="list-check">
+        <li><strong>Подснежник</strong> — народное название прострела (сон-травы).</li>
+        <li><strong>Венерин башмачок</strong> — редкая орхидея: лепестки бордовые, губа жёлтая, похожа на башмачок. Растёт в тенистых лесах, занесён в Красную книгу.</li>
+        <li><strong>Кувшинка</strong> — водное растение с белыми цветками, занесена в Красную книгу.</li>
+      </ul>
+
+      <h3>✏️ Практические задания</h3>
+
+      <div class="task-block">
+        <strong>Задание 1.</strong> Рассмотри картинки растений Урала. Впиши их названия в пустые строки.
+        <p><em>Ответы: 1) Подснежник (прострел, сон-трава); 2) Клевер; 3) Берёза.</em></p>
+        <details>
+          <summary>Показать критерии</summary>
+          <div class="details-content">
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Все 3 названия вписаны верно</td><td>1</td></tr>
+              <tr><td>Допущена 1 и более ошибок</td><td>0</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Задание 2.</strong> Прочитай ситуацию и ответь на вопрос.<br>
+        «Ребята отправились в лес на Урале. Они решили разжечь костёр прямо под сосной и нарвали большой букет красивых цветов, которые растут в уральских лесах редко».
+        <ol style="margin-top:0.5rem; padding-left:1.2rem;">
+          <li>Что ребята сделали неправильно? Укажи 2 ошибки.</li>
+          <li>Почему из-за этого могут пострадать растения?</li>
+        </ol>
+        <details>
+          <summary>Показать ответ и критерии</summary>
+          <div class="details-content">
+            <p><strong>1.</strong> Нельзя разжигать костёр под деревом (риск пожара, гибель корней и растений). Нельзя рвать редкие цветы (они занесены в Красную книгу, могут исчезнуть).</p>
+            <p><strong>2.</strong> Огонь уничтожает растения, а редкие виды исчезают при сборе.</p>
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Обе ошибки указаны и объяснение верное</td><td>2</td></tr>
+              <tr><td>Указана одна ошибка или объяснение неполное</td><td>1</td></tr>
+              <tr><td>Задание не выполнено или ответ неверный</td><td>0</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Задание 3.</strong> Нарисуй два экологических знака для уральского леса: запрещающий и разрешающий. Подпиши их.
+        <p><em>Примеры: запрещающий — «Не рвать редкие цветы», «Не разжигать костёр»; разрешающий — «Посади дерево», «Убирай мусор».</em></p>
+        <details>
+          <summary>Показать критерии</summary>
+          <div class="details-content">
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Оба знака соответствуют теме, подписаны и запрещающий, и разрешающий</td><td>3</td></tr>
+              <tr><td>Оба знака нарисованы, но подписан только один или есть неточности в содержании</td><td>2</td></tr>
+              <tr><td>Нарисован только один знак или рисунки есть, но нет подписей</td><td>1</td></tr>
+              <tr><td>Задание не выполнено или рисунки не соответствуют теме</td><td>0</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Задание 4.</strong> Перед тобой редкое растение из Красной книги Урала — Венерин башмачок. Рассмотри его и опиши по плану.
+        <ol style="margin-top:0.5rem; padding-left:1.2rem;">
+          <li>Какого цвета лепестки?</li>
+          <li>На что похожа серединка цветка?</li>
+          <li>Как ты думаешь, почему его так назвали?</li>
+          <li>Где он растёт?</li>
+        </ol>
+        <details>
+          <summary>Показать ответ и критерии</summary>
+          <div class="details-content">
+            <ul class="list-check">
+              <li>Лепестки тёмно-красные (бордовые), губа жёлтая.</li>
+              <li>Серединка похожа на башмачок (туфельку).</li>
+              <li>Назвали так за форму цветка, похожую на башмачок.</li>
+              <li>Растёт в лесах Урала (в тенистых местах).</li>
+            </ul>
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Все 4 пункта заполнены верно</td><td>2</td></tr>
+              <tr><td>1–2 ошибки или неточности</td><td>1</td></tr>
+              <tr><td>3 и более ошибок или задание не выполнено</td><td>0</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Задание 5.</strong> Внимание! У тебя есть 2 минуты. Разгадай ребус. В нём зашифровано название красивого растения Урала, которое тоже занесено в Красную книгу.
+        <p><em>Ребус: куб (куб) + ['] + шина (шина) → <strong>Кувшинка</strong>.</em></p>
+        <details>
+          <summary>Показать критерии</summary>
+          <div class="details-content">
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Ответ верный и уложился в 2 минуты</td><td>2</td></tr>
+              <tr><td>Ответ верный, но не успел по времени (сдал после сигнала)</td><td>1</td></tr>
+              <tr><td>Ответ получен с подсказкой учителя в рамках времени</td><td>1</td></tr>
+              <tr><td>Ответ неверный или задание не выполнено</td><td>0</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <h3>🌳 Оцени себя!</h3>
+      <div class="legend">
+        <div class="legend-item"><span class="dot-green"></span> Самая высокая ветка — всё понятно, без ошибок</div>
+        <div class="legend-item"><span class="dot-green"></span> Средняя ветка — понятно, 1–2 ошибки</div>
+        <div class="legend-item"><span class="dot-red"></span> Низкая ветка — непонятно, много ошибок</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ВКЛАДКА 2: ДИАЛОГИ ================= -->
+  <div id="tab-dialogi" class="tab-content hidden">
+    <div class="card">
+      <div class="meta">
+        <span class="badge">2 класс</span>
+        <span>Тема: «Составляем диалоги»</span>
+      </div>
+      <h2>💬 Рабочий лист «Составляем диалоги»</h2>
+
+      <p>Мы все постоянно общаемся с людьми. Вежливые слова делают разговор приятным. Правильное произношение показывает, что Вы стараетесь говорить грамотно. Умеете ли вы говорить правильно и вежливо?</p>
+
+      <div class="task-block">
+        <strong>Задание 1.</strong> Заполните пропуски в предложениях. Прочитайте их вслух.
+        <p>Диалог — это разговор ____ или более лиц.<br>
+        Слова каждого участника диалога называются ____.<br>
+        На письме перед каждой репликой ставится знак ____.</p>
+        <details>
+          <summary>Показать ответ и критерии</summary>
+          <div class="details-content">
+            <ul class="list-check">
+              <li>двух (или нескольких)</li>
+              <li>репликами</li>
+              <li>тире (—)</li>
+            </ul>
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Все пропуски заполнены верно</td><td>3</td></tr>
+              <tr><td>1 ошибка</td><td>2</td></tr>
+              <tr><td>2 ошибки</td><td>1</td></tr>
+              <tr><td>Более 2 ошибок или задание не выполнено</td><td>0</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Задание 2.</strong> Прочитайте два диалога. В диалоге А подчеркните вежливые слова, в диалоге Б — невежливые. Устно исправьте диалог Б.
+        <div class="grid-2" style="margin-top:0.8rem;">
+          <div>
+            <strong>Диалог А:</strong>
+            <p>— Привет, Катя! Можно, пожалуйста, посмотреть твой альбом?<br>
+            — Конечно, держи!<br>
+            — Спасибо большое, он такой красивый.</p>
+          </div>
+          <div>
+            <strong>Диалог Б:</strong>
+            <p>— Дай ручку.<br>
+            — На, возьми.<br>
+            — Ладно.<br>
+            — Ты маме уже звонишь?<br>
+            — Нет, я потом позвоню.</p>
+          </div>
+        </div>
+        <details>
+          <summary>Показать ответ и критерии</summary>
+          <div class="details-content">
+            <p><strong>Диалог А (вежливые):</strong> «Привет» (можно не подчёркивать), «Можно, пожалуйста», «Спасибо большое».</p>
+            <p><strong>Диалог Б (невежливые):</strong> «Дай ручку», «На, возьми», «Ладно».</p>
+            <p><strong>Устное исправление:</strong> «Одолжи, пожалуйста, ручку», «Пожалуйста, возьми», «Спасибо».</p>
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Верно подчёркнуты слова в обоих диалогах и дано корректное устное исправление</td><td>3</td></tr>
+              <tr><td>1 ошибка в подчёркивании или неточное исправление</td><td>2</td></tr>
+              <tr><td>2 ошибки или исправление только одного диалога</td><td>1</td></tr>
+              <tr><td>Задание не выполнено</td><td>0</td></tr>
+            </table>
+            <p style="font-size:0.9rem; color:#475569;">Воспитательный аспект: духовно-нравственное развитие (вежливость, уважение к собеседнику), социальное (навыки общения).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Задание 3.</strong> Раскрасьте статую из музея. Представьте, что она ожила и может ответить на один Ваш вопрос. Придумайте его и запишите.
+        <p><em>Пример вопроса: «Скажите, пожалуйста, как вас зовут?»; «Будьте добры, расскажите, что вы видели за свою долгую жизнь?»; «Почему вы такой грустный?»</em></p>
+        <details>
+          <summary>Показать критерии</summary>
+          <div class="details-content">
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Вопрос логичен, грамматически оформлен (вопросительный знак, заглавная буква), содержит вежливое обращение (на «Вы», «пожалуйста», «будьте добры»); статуя раскрашена аккуратно и творчески</td><td>4</td></tr>
+              <tr><td>Вопрос задан, но без вежливых слов, или есть 1 грамматическая ошибка; раскрашивание аккуратное</td><td>3</td></tr>
+              <tr><td>Вопрос задан, но не соответствует ситуации (статуе) или содержит 2 грамматические ошибки; раскрашивание неаккуратное</td><td>2</td></tr>
+              <tr><td>Вопрос записан формально, без смысла, или раскрашивание отсутствует</td><td>1</td></tr>
+              <tr><td>Задание не выполнено</td><td>0</td></tr>
+            </table>
+            <p style="font-size:0.9rem; color:#475569;">Воспитательный аспект: общекультурное (творческий потенциал, интерес к музеям), духовно-нравственное (уважение к культурному наследию), социальное (вежливое обращение).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Задание 4.</strong> В парах составьте и затем разыграйте диалог из 4 реплик между учеником и поваром школьной столовой. Запишите в рабочие листы свои реплики. Обязательно используйте в репликах слова: <strong>свёкла, обед, горячий, компот, вкусно</strong>.
+        <div class="example-dialog" style="margin-top:0.7rem;">
+          <strong>Пример диалога:</strong><br>
+          — Здравствуйте! Что у нас на обед?<br>
+          — Приятного аппетита! Сегодня горячий суп со свёклой и вкусный компот.<br>
+          — Спасибо большое!<br>
+          — Пожалуйста!
+        </div>
+        <details>
+          <summary>Показать критерии</summary>
+          <div class="details-content">
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Диалог из 4 реплик, использованы все 5 слов, соблюдены правила вежливости, логика не нарушена, все интонации и произношения соблюдены</td><td>5</td></tr>
+              <tr><td>1 недочёт (пропущено 1 слово или 1 реплика, или 1 ошибка в интонации или произношении)</td><td>4</td></tr>
+              <tr><td>2 недочёта</td><td>3</td></tr>
+              <tr><td>3 недочёта</td><td>2</td></tr>
+              <tr><td>Диалог составлен, но использовано менее 3 слов, нарушена логика</td><td>1</td></tr>
+              <tr><td>Задание не выполнено</td><td>0</td></tr>
+            </table>
+            <p style="font-size:0.9rem; color:#475569;">Воспитательный аспект: социальное (работа в парах, взаимодействие), духовно-нравственное (вежливость в общественных местах).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Задание 5.</strong> Как можно быстрее найдите и отметьте галочкой слова с верным ударением.
+        <p><strong>Слова:</strong> тОрты, щАвель, свЁкла, звонИт, звОнит, каталОг, свеклА, щавЕль, катаАлог.</p>
+        <details>
+          <summary>Показать ответ и критерии</summary>
+          <div class="details-content">
+            <p><strong>Верные ответы (отметить):</strong> тОрты, свЁкла, звонИт, каталОг, щавЕль.</p>
+            <p><strong>Неверные (не отмечать):</strong> тортЫ, свЕкла, звОнит, каталаОг, щАвель.</p>
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Все 5 верных слов отмечены, неверные не тронуты</td><td>5</td></tr>
+              <tr><td>1 ошибка</td><td>4</td></tr>
+              <tr><td>2 ошибки</td><td>3</td></tr>
+              <tr><td>3 ошибки</td><td>2</td></tr>
+              <tr><td>4 ошибки</td><td>1</td></tr>
+              <tr><td>Задание не выполнено или более 4 ошибок</td><td>0</td></tr>
+            </table>
+            <p style="font-size:0.9rem; color:#475569;">Воспитательный аспект: общеинтеллектуальное (внимание, быстрота реакции), социальное (уважение к чужому труду — «не подглядывай»).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Задание 6.</strong> Ответьте устно на вопросы и дорисуйте смайлик, чтобы он показал Ваше настроение после занятия.
+        <ol style="margin-top:0.5rem; padding-left:1.2rem;">
+          <li>Что такое диалог?</li>
+          <li>Что важно учитывать при общении с людьми?</li>
+          <li>Что лучше всего у Вас сегодня получилось?</li>
+          <li>Чему ещё предстоит научиться? Зачем?</li>
+        </ol>
+        <details>
+          <summary>Показать ответ и критерии</summary>
+          <div class="details-content">
+            <ul class="list-check">
+              <li>Диалог — разговор двух или более лиц.</li>
+              <li>Важно быть вежливым, слушать собеседника, не перебивать.</li>
+              <li>(Индивидуальный ответ).</li>
+              <li>(Индивидуальный ответ, например: «Правильно ставить ударения, чтобы говорить красиво»).</li>
+            </ul>
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Даны полные устные ответы на все 4 вопроса, смайлик дорисован</td><td>2</td></tr>
+              <tr><td>Ответы неполные (1–2 вопроса), смайлик дорисован</td><td>1</td></tr>
+              <tr><td>Рефлексия не проведена, смайлик не дорисован</td><td>0</td></tr>
+            </table>
+            <p style="font-size:0.9rem; color:#475569;">Воспитательный аспект: регулятивные УУД (самооценка), личностное развитие (осознание успехов и трудностей).</p>
+          </div>
+        </details>
+      </div>
+
+      <h3>📊 Шкала перевода в отметку</h3>
+      <table class="answer-table">
+        <tr><th>Сумма баллов</th><th>Отметка</th></tr>
+        <tr><td>33–38 баллов</td><td>«5» (отлично)</td></tr>
+        <tr><td>26–32 балла</td><td>«4» (хорошо)</td></tr>
+        <tr><td>18–25 баллов</td><td>«3» (удовлетворительно)</td></tr>
+        <tr><td>Менее 18 баллов</td><td>«2» (неудовлетворительно)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ================= ВКЛАДКА 3: КОМПЬЮТЕР ================= -->
+  <div id="tab-comp" class="tab-content hidden">
+    <div class="card">
+      <div class="meta">
+        <span class="badge">Информатика</span>
+        <span>Рабочий лист «Устройство компьютера»</span>
+      </div>
+      <h2>💻 Рабочий лист «Устройство компьютера»</h2>
+
+      <div class="task-block">
+        <strong>Задание 1.</strong> Соотнесите линией устройство и его назначение.
+        <div class="grid-2" style="margin-top:0.7rem;">
+          <div>
+            <strong>Устройства:</strong>
+            <ol style="padding-left:1.2rem;">
+              <li>Процессор</li>
+              <li>Монитор</li>
+              <li>Клавиатура</li>
+              <li>Сканер</li>
+              <li>Наушники</li>
+            </ol>
+          </div>
+          <div>
+            <strong>Назначения:</strong>
+            <ul style="list-style:none; padding-left:0;">
+              <li>А. показывает изображение на экране;</li>
+              <li>Б. выводит звук;</li>
+              <li>В. обрабатывает данные, как «мозг» компьютера;</li>
+              <li>Г. вводит буквы, цифры и команды;</li>
+              <li>Д. переводит бумажный документ в цифровой вид.</li>
+            </ul>
+          </div>
+        </div>
+        <details>
+          <summary>Показать ответ и критерии</summary>
+          <div class="details-content">
+            <p><strong>Ответ:</strong> 1 — В; 2 — А; 3 — Г; 4 — Д; 5 — Б.</p>
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Все 5 соответствий верны</td><td>3</td></tr>
+              <tr><td>4 верных соответствия</td><td>2</td></tr>
+              <tr><td>3 верных соответствия</td><td>1</td></tr>
+              <tr><td>2 и меньше или задание не выполнено</td><td>0</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Задание 2.</strong> Найди в каждой группе лишнее устройство.
+        <ol style="padding-left:1.2rem;">
+          <li>Клавиатура, мышь, сканер, принтер.</li>
+          <li>Монитор, принтер, колонки, микрофон.</li>
+          <li>Процессор, жёсткий диск, оперативная память, наушники.</li>
+        </ol>
+        <details>
+          <summary>Показать ответ и критерии</summary>
+          <div class="details-content">
+            <ul class="list-check">
+              <li><strong>Принтер</strong> — лишний: это устройство вывода, остальные — устройства ввода.</li>
+              <li><strong>Микрофон</strong> — лишний: это устройство ввода, остальные — устройства вывода.</li>
+              <li><strong>Наушники</strong> — лишние: это периферийное устройство вывода, остальные — внутренние (основные) устройства.</li>
+            </ul>
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Все три «лишних» устройства названы верно и ученик объясняет, почему они лишние (другая группа: ввод / вывод / внутренние устройства)</td><td>3</td></tr>
+              <tr><td>Все три названы верно, но без объяснения, ИЛИ 1 ошибка в названии</td><td>2</td></tr>
+              <tr><td>2 верных ответа</td><td>1</td></tr>
+              <tr><td>Меньше 2 верных или задание не выполнено</td><td>0</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Задание 3.</strong> «Компьютер мечты». Придумай устройство будущего и нарисуй его в рамке. Запиши:
+        <ol style="padding-left:1.2rem;">
+          <li>Название устройства;</li>
+          <li>Что оно делает;</li>
+          <li>К какой группе относится (ввод / вывод / ввод-вывод).</li>
+        </ol>
+        <p><em>Пример: название — «Умный переводчик-брошь»; что делает — «слушает речь и сразу выводит перевод на экран-стикер»; группа — ввод-вывод (принимает звук — ввод, показывает перевод — вывод).</em></p>
+        <details>
+          <summary>Показать критерии</summary>
+          <div class="details-content">
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Название придумано и соответствует замыслу (1); описание функции понятно, ясно, что делает устройство (2); группа указана верно и согласуется с описанием функции (1); рисунок соответствует описанию и помещён в рамку (1)</td><td>5</td></tr>
+              <tr><td>1 недочёт (например, группа не согласуется с описанием)</td><td>4</td></tr>
+              <tr><td>2 недочёта</td><td>3</td></tr>
+              <tr><td>3 недочёта</td><td>2</td></tr>
+              <tr><td>Есть только название или только рисунок, без описания</td><td>1</td></tr>
+              <tr><td>Задание не выполнено</td><td>0</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Задание 4.</strong> Составь паспорт компьютера. Открой на компьютере: <span class="mono">Пуск → Параметры → Система</span>. Найди и запиши характеристики.
+        <p><strong>Поля:</strong> операционная система; процессор; объём оперативной памяти (ОЗУ); объём жёсткого диска.</p>
+        <p><em>Пример: операционная система — Windows 11; процессор — Intel Core i5; объём ОЗУ — 8 ГБ; объём жёсткого диска — 512 ГБ. Засчитывается любая реальная запись с рабочего компьютера.</em></p>
+        <details>
+          <summary>Показать критерии</summary>
+          <div class="details-content">
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Все 4 характеристики найдены и записаны верно (по 1 баллу за каждую)</td><td>4</td></tr>
+              <tr><td>3 характеристики</td><td>3</td></tr>
+              <tr><td>2 характеристики</td><td>2</td></tr>
+              <tr><td>1 характеристика</td><td>1</td></tr>
+              <tr><td>Задание не выполнено</td><td>0</td></tr>
+              <tr><td>+1 бонусный балл — данные записаны точно, с правильными единицами измерения (ГБ, МГц/ГГц)</td><td>+1</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Задание 5.</strong> Нарисуй по клеточкам устройство по заданному на листе алгоритму (движение от красной точки). Запиши его название и к какой группе оно относится (ввод, вывод, ввод-вывод). Проверь выполненное задание у одноклассника.
+        <p><em>Образец: наушники; группа — устройства вывода.</em></p>
+        <details>
+          <summary>Показать критерии</summary>
+          <div class="details-content">
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Рисунок выполнен точно по клеточкам, название и группа устройства записаны верно, задание проверено одноклассником</td><td>3</td></tr>
+              <tr><td>Рисунок с 1–2 ошибками в клетках, название и группа верны</td><td>2</td></tr>
+              <tr><td>Рисунок сильно искажён ИЛИ не записаны название и группа устройства</td><td>1</td></tr>
+              <tr><td>Задание не выполнено</td><td>0</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="task-block">
+        <strong>Рефлексия. Блок «Оцени себя».</strong> Запиши: «Сегодня я понял(а), что...». Отметь настроение (ряд смайликов) и свой уровень на лестнице: <strong>Новичок — Ученик — Мастер — ПРО</strong>.
+        <details>
+          <summary>Показать критерии</summary>
+          <div class="details-content">
+            <p><em>Пример ответа: «Сегодня я понял(а), что компьютер состоит из внутренних и периферийных устройств и умеет вводить, обрабатывать и выводить информацию».</em></p>
+            <table class="answer-table">
+              <tr><th>Критерий</th><th>Балл</th></tr>
+              <tr><td>Записан осмысленный ответ на вопрос «что понял(а)», отмечены настроение и уровень</td><td>2</td></tr>
+              <tr><td>Ответ неполный ИЛИ не отмечены настроение и уровень</td><td>1</td></tr>
+              <tr><td>Рефлексия не проведена</td><td>0</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      tabContents.forEach(content => content.classList.add('hidden'));
+      const targetId = btn.getAttribute('data-tab');
+      document.getElementById(targetId).classList.remove('hidden');
+    });
+  });
+</script>
+</body>
+</html>
